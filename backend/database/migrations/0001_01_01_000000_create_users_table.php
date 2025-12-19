@@ -13,12 +13,34 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('first_name');
+            $table->string('last_name');
+
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
+
+            $table->string('phone')->unique();
+            $table->timestamp('phone_verified_at')->nullable();
+            
+            $table->string('image_url')->nullable();
+
+            $table->string('role',32)->default('job_seeker')->index();
+            $table->string('status',32)->default('active')->index();
+
+            // Polymorphic profile
+            $table->nullableMorphs('profile');
+
+            // Socialite
+            $table->string('provider',50)->nullable();
+            $table->string('provider_id')->nullable();
+
+            $table->string('password')->nullable();
+             $table->rememberToken();
+
             $table->timestamps();
+
+            // OAuth unique constraint
+            $table->unique(['provider', 'provider_id']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
