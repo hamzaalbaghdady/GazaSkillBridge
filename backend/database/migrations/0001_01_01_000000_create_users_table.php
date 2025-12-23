@@ -26,6 +26,10 @@ return new class extends Migration
 
             $table->string('role',32)->default('job_seeker')->index();
             $table->string('status',32)->default('active')->index();
+            
+            // For suspension
+            $table->timestamp('suspended_until')->nullable();
+            $table->text('status_reason')->nullable();
 
             // Polymorphic profile
             $table->nullableMorphs('profile');
@@ -39,6 +43,8 @@ return new class extends Migration
 
             $table->timestamps();
 
+            $table->softDeletes();
+            
             // OAuth unique constraint
             $table->unique(['provider', 'provider_id']);
         });
