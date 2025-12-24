@@ -8,7 +8,9 @@ use App\Http\Requests\Api\V1\UpdatePasswordRequest;
 use App\Http\Requests\Api\V1\UpdateUserRequest;
 use App\Http\Resources\Api\V1\UserResource;
 use App\Models\User;
+use App\Services\UserService;
 use App\Traits\Response;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -18,8 +20,10 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(User $user)
+    public function show(Request $request)
     {
+        $user=$request->user();
+        $this->authorize('view', $user);
         return new UserResource($user);
     }
 
@@ -27,30 +31,28 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserRequest $request, User $user)
+    public function update(UpdateUserRequest $request, UserService $service)
     {
-        $validated = $request->validated();
-        $user->update($validated);
-        $user=new UserResource($user->refresh());
-        return $this->updated();
+        $user=$request->user();
+        $this->authorize('update', $user);
+
+        $updatedUser = $service->updateProfile($user, $request->validated());
+
+        return $this->updated(
+            'Profile updated successfully.',
+            new UserResource($updatedUser)
+        );
     }
 
     /**
      * Update the email.
      */
-    public function updateEmail(UpdateEmailRequest $request, User $user)
+    public function updateEmail(UpdateEmailRequest $request, UserService $service)
     {
         $validated = $request->validated();
-        $oldEmail = $user->email;
-        
-        $user->email = $request->email; 
-        $user->email_verified_at = null; 
-        $user->save();
-
-        // Send verification to new email 
-        // $user->sendEmailVerificationNotification(); 
-        // Notify old email 
-        // Mail::to($oldEmail)->send(new EmailChangedNotification($user)); 
+        $user=$request->user();
+       
+        $service->updateEmail($user, $request->validated()['email']);
 
         return $this->updated('Email updated. Please verify your new email address.');    
     }
@@ -58,30 +60,26 @@ class UserController extends Controller
     /**
      * Update the password.
      */
-    public function updatePassword(UpdatePasswordRequest $request, User $user)
+    public function updatePassword(UpdatePasswordRequest $request, UserService $service)
     {
-        $validated = $request->validated();
-        $oldPass = $user->password;
+        $user=$request->user();
+        $this->authorize('updatePassword', $user);
 
-        if($oldPass===encrypt($request->old_password)){
-            $user->password = $request->new_password; 
-            $user->save();
-            
-            // Notify user email 
-            // Mail::to($user->email)->send(new EmailChangedNotification($user)); 
-
-            return $this->updated('Email updated. Please verify your new email address.');  
-        }
-        
-        return $this->customResponse('Your credintels are incorrect!', 403);
+    if (!$service->updatePassword($user, $request->old_password, $request->new_password)) { 
+        return $this->customResponse('Your credentials are incorrect!', 403); 
+    }
+        return $this->updated('Password updated successfully.');  
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(Request $request)
     {
+        $user=$request->user();
+        $this->authorize('delete', $user);
+
         $user->delete();
-        return $this->deleted();
+        return $this->deleted('Account deactivated successfully.');
     }
 }
