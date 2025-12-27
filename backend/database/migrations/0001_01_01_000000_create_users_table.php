@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,20 +12,23 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+
             $table->string('first_name');
             $table->string('last_name');
+            $table->date('date_of_birth');
+            $table->enum('gender', ['male','female']);
 
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
 
             $table->string('phone')->unique();
             $table->timestamp('phone_verified_at')->nullable();
-            
+
             $table->string('image_url')->nullable();
 
-            $table->string('role',32)->default('job_seeker')->index();
-            $table->string('status',32)->default('active')->index();
-            
+            $table->string('role', 32)->default('job_seeker')->index();
+            $table->string('status', 32)->default('active')->index();
+
             // For suspension
             $table->timestamp('suspended_until')->nullable();
             $table->text('status_reason')->nullable();
@@ -35,16 +37,16 @@ return new class extends Migration
             $table->nullableMorphs('profile');
 
             // Socialite
-            $table->string('provider',50)->nullable();
+            $table->string('provider', 50)->nullable();
             $table->string('provider_id')->nullable();
 
             $table->string('password')->nullable();
-             $table->rememberToken();
+            $table->rememberToken();
 
             $table->timestamps();
 
             $table->softDeletes();
-            
+
             // OAuth unique constraint
             $table->unique(['provider', 'provider_id']);
         });

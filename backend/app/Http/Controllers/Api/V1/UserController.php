@@ -7,11 +7,9 @@ use App\Http\Requests\Api\V1\UpdateEmailRequest;
 use App\Http\Requests\Api\V1\UpdatePasswordRequest;
 use App\Http\Requests\Api\V1\UpdateUserRequest;
 use App\Http\Resources\Api\V1\UserResource;
-use App\Models\User;
 use App\Services\UserService;
 use App\Traits\Response;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -22,8 +20,8 @@ class UserController extends Controller
      */
     public function show(Request $request)
     {
-        $user=$request->user();
-        $this->authorize('view', $user);
+        $user = $request->user();
+        // $this->authorize('view', $user);
         return new UserResource($user);
     }
 
@@ -33,7 +31,7 @@ class UserController extends Controller
      */
     public function update(UpdateUserRequest $request, UserService $service)
     {
-        $user=$request->user();
+        $user = $request->user();
         $this->authorize('update', $user);
 
         $updatedUser = $service->updateProfile($user, $request->validated());
@@ -50,11 +48,11 @@ class UserController extends Controller
     public function updateEmail(UpdateEmailRequest $request, UserService $service)
     {
         $validated = $request->validated();
-        $user=$request->user();
-       
+        $user = $request->user();
+
         $service->updateEmail($user, $request->validated()['email']);
 
-        return $this->updated('Email updated. Please verify your new email address.');    
+        return $this->updated('Email updated. Please verify your new email address.');
     }
 
     /**
@@ -62,13 +60,13 @@ class UserController extends Controller
      */
     public function updatePassword(UpdatePasswordRequest $request, UserService $service)
     {
-        $user=$request->user();
+        $user = $request->user();
         $this->authorize('updatePassword', $user);
 
-    if (!$service->updatePassword($user, $request->old_password, $request->new_password)) { 
-        return $this->customResponse('Your credentials are incorrect!', 403); 
-    }
-        return $this->updated('Password updated successfully.');  
+        if (!$service->updatePassword($user, $request->old_password, $request->new_password)) {
+            return $this->customResponse('Your credentials are incorrect!', 403);
+        }
+        return $this->updated('Password updated successfully.');
     }
 
     /**
@@ -76,7 +74,7 @@ class UserController extends Controller
      */
     public function destroy(Request $request)
     {
-        $user=$request->user();
+        $user = $request->user();
         $this->authorize('delete', $user);
 
         $user->delete();
