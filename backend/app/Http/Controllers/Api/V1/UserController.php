@@ -21,7 +21,7 @@ class UserController extends Controller
     public function show(Request $request)
     {
         $user = $request->user();
-        // $this->authorize('view', $user);
+        $this->authorize('view', $user);
         return new UserResource($user);
     }
 
