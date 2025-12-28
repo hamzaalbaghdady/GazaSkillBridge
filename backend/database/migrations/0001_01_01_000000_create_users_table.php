@@ -18,6 +18,10 @@ return new class () extends Migration {
             $table->date('date_of_birth');
             $table->enum('gender', ['male','female']);
 
+            // May have a relationship to countries & cities tables
+            $table->string('country')->nullable();
+            $table->string('city')->nullable();
+
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
 
@@ -27,7 +31,7 @@ return new class () extends Migration {
             $table->string('image_url')->nullable();
 
             $table->string('role', 32)->default('job_seeker')->index();
-            $table->string('status', 32)->default('active')->index();
+            $table->string('status', 32)->default('pending')->index();
 
             // For suspension
             $table->timestamp('suspended_until')->nullable();

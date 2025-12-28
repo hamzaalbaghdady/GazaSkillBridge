@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,11 +12,9 @@ return new class extends Migration
     {
         Schema::create('job_seeker_profiles', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('experience_level')->nullable();
             $table->string('title')->nullable();
-            $table->string('resume')->nullable();
-            $table->string('location')->nullable();
+            $table->string('resume_url')->nullable();
             $table->text('bio')->nullable();
             $table->timestamps();
         });

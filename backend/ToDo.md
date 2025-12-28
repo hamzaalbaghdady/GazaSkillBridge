@@ -1,27 +1,33 @@
 # User:
 
 1. Model X
-2. Migration X
-3. Controller: Update {status, pan, suspense, data} X
+2. Migration: User, Profiles X
+3. Controller: show, update, change_email, Change_password, delete X
 4. Middleware: Role, status, permission X: permission
 5. Policy X
 6. Factory X
 
-# Profiles:
-
-1. JobSeeker profile -cmfp X:cfp
-2. Employer profile -cmfp X:cfp
-3. Skill, Language, Education, Experience, certification, recommendations, and Portfolio -cmfp --requests
-4. Rate & review
-
 # Auth:
 
-1. Register
-2. Login
+1. Register X
+2. Login X
 3. Socialite
 4. verification
 5. Password reset
-6. Log out
+6. Log out X
+
+# Profiles:
+
+1. JobSeeker profile -cfp
+2. Employer profile -cfp
+3. Skill -mmcpf
+4. Language -mmcpf
+5. Education -mmcpf
+6. Experience -mmcpf
+7. certification -mmcpf
+8. recommendations -mmcpf
+9. Portfolio -mmcpf
+10. Rate & review -mmcpf
 
 # Job:
 

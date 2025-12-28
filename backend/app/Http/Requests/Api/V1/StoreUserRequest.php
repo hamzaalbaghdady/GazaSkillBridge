@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Enums\Role;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreUserRequest extends FormRequest
 {
@@ -11,7 +13,7 @@ class StoreUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +23,18 @@ class StoreUserRequest extends FormRequest
      */
     public function rules(): array
     {
+        $roles = array_map(fn ($role) => $role->value, Role::cases());
         return [
-            //
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'date_of_birth' => 'required|date',
+            'gender' => 'required|in:male,female',
+            'email' => 'required|email|unique:users',
+            'phone' => 'required|string|unique:users',
+            'password' => 'required|string|max:255',
+            'role' => ['required', Rule::in($roles)],
+            'country' => 'required|string|max:255',
+            'city' => 'required|string|max:255',
         ];
     }
 }

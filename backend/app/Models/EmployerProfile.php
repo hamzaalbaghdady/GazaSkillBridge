@@ -16,13 +16,12 @@ class EmployerProfile extends Model
         'company_name',
         'website',
         'links',
-        'location',
         'industry',
         'about',
     ];
 
     public function user(): MorphOne
-{
-    return $this->morphOne(User::class, 'profile');
-}
+    {
+        return $this->morphOne(User::class, 'profile');
+    }
 }

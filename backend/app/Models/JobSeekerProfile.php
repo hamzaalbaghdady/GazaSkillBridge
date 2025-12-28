@@ -16,12 +16,11 @@ class JobSeekerProfile extends Model
         'experience_level',
         'title',
         'resume',
-        'location',
         'bio',
     ];
 
     public function user(): MorphOne
-{
-    return $this->morphOne(User::class, 'profile');
-}
+    {
+        return $this->morphOne(User::class, 'profile');
+    }
 }

@@ -11,7 +11,7 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,13 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'first_name' => 'sometimes|required|string|max:255',
+            'last_name' => 'sometimes|required|string|max:255',
+            'date_of_birth' => 'sometimes|required|date',
+            'gender' => 'sometimes|required|in:male,female',
+            'phone' => 'sometimes|required|string|unique:users',
+            'country' => 'sometimes|required|string|max:255',
+            'city' => 'sometimes|required|string|max:255',
         ];
     }
 }

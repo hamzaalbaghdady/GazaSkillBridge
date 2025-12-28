@@ -12,11 +12,9 @@ return new class () extends Migration {
     {
         Schema::create('employer_profiles', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('company_name')->nullable();
             $table->string('website')->nullable();
             $table->json('links')->nullable();
-            $table->string('location')->nullable();
             $table->string('industry')->nullable();
             $table->text('about')->nullable();
             $table->timestamps();

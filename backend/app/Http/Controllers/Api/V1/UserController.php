@@ -32,9 +32,9 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, UserService $service)
     {
         $user = $request->user();
-        $this->authorize('update', $user);
+        $this->authorize('update', $user); // User Policy
 
-        $updatedUser = $service->updateProfile($user, $request->validated());
+        $updatedUser = $service->updateProfile($user, $request->validated()); // User Service
 
         return $this->updated(
             'Profile updated successfully.',
@@ -50,7 +50,7 @@ class UserController extends Controller
         $validated = $request->validated();
         $user = $request->user();
 
-        $service->updateEmail($user, $request->validated()['email']);
+        $service->updateEmail($user, $validated['new_email']);
 
         return $this->updated('Email updated. Please verify your new email address.');
     }

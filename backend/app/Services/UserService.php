@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Services;
 
@@ -23,7 +23,8 @@ class UserService
             'email_verified_at' => null,
         ])->save();
 
-        $user->sendEmailVerificationNotification();
+        // Todo:
+        // $user->sendEmailVerificationNotification();
 
         // Optional: notify old email
         // Mail::to($oldEmail)->send(new EmailChangedNotification($user));
