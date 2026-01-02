@@ -15,7 +15,7 @@ class JobSeekerProfile extends Model
     protected $fillable = [
         'experience_level',
         'title',
-        'resume',
+        'resume_url',
         'bio',
     ];
 

@@ -27,6 +27,7 @@ class UserResource extends JsonResource
             'role' => $this->role,
             'image_url' => $this->image_url,
             'profile_id' => $this->profile_id,
+            'profile' => $this->profile,
         ];
     }
 }
