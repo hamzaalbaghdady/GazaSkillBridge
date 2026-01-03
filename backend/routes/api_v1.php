@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -19,6 +20,12 @@ Route::middleware('auth:sanctum')->group(function () {
     // Profile
     Route::get('/me/profile/', [ProfileController::class, 'show']);
     Route::put('/me/profile/update', [ProfileController::class, 'update']);
+
+    // Skill
+    Route::apiResource('/skills', SkillController::class);
+    Route::post('/skills/attach', [SkillController::class, 'attach']);
+    Route::delete('/skills/{id}/detach', [SkillController::class, 'detach']);
+    Route::patch('/skills/{id}/proficiency/update', [SkillController::class, 'updateProficiency']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });

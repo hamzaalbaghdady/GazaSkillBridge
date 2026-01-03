@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\UpdateEmployerProfileRequest;
 use App\Http\Requests\Api\V1\UpdateJobSeekerProfileRequest;
 use App\Http\Resources\Api\V1\UserResource;
+use App\Http\Resources\ProfileResource;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
@@ -25,7 +26,7 @@ class ProfileController extends Controller
     {
         $user = $request->user();
         return response()->json([
-            'data' => $user->refresh()->profile,
+            'data' => new ProfileResource($user->refresh()->profile) ,
         ], 200);
     }
 
