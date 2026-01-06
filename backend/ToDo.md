@@ -18,10 +18,10 @@
 
 # Profiles:
 
-1. JobSeeker profile -cfp
-2. Employer profile -cfp
-3. Skill -mmcpf
-4. Language -mmcpf
+1. JobSeeker profile -cfp X
+2. Employer profile -cfp X
+3. Skill -mmcp X: seeder doesn't work, we need another API
+4. Language -mmcp X: all is good expat for seeder
 5. Education -mmcpf
 6. Experience -mmcpf
 7. certification -mmcpf

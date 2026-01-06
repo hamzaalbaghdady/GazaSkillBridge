@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/skills/attach', [SkillController::class, 'attach']);
     Route::delete('/skills/{id}/detach', [SkillController::class, 'detach']);
     Route::patch('/skills/{id}/proficiency/update', [SkillController::class, 'updateProficiency']);
+
+    // Language
+    Route::apiResource('/languages', LanguageController::class);
+    Route::post('/languages/attach', [LanguageController::class, 'attach']);
+    Route::delete('/languages/{id}/detach', [LanguageController::class, 'detach']);
+    Route::patch('/languages/{id}/proficiency/update', [LanguageController::class, 'updateProficiency']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });

@@ -21,11 +21,13 @@ class JobSeekerProfile extends Model
         'bio',
     ];
 
+    // User
     public function user(): MorphOne
     {
         return $this->morphOne(User::class, 'profile');
     }
 
+    // Skills
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -35,6 +37,17 @@ class JobSeekerProfile extends Model
             'skill_id'
         )
         ->withPivot('proficiency')
+        ->withTimestamps();
+    }
+    //Languages
+    public function languages(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Language::class,
+            'job_seeker_languages',
+            'job_seeker_profile_id',
+            'language_id'
+        )->withPivot('proficiency')
         ->withTimestamps();
     }
 }
