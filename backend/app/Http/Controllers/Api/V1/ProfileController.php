@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\UpdateEmployerProfileRequest;
 use App\Http\Requests\Api\V1\UpdateJobSeekerProfileRequest;
 use App\Http\Resources\Api\V1\UserResource;
-use App\Http\Resources\ProfileResource;
+use App\Http\Resources\Api\V1\ProfileResource;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller

@@ -1,0 +1,38 @@
+[
+    {
+        "name": "United States",
+        "iso2": "US",
+        "iso3": "USA",
+        "phone_code": "+1",
+        "currency": "United States dollar",
+        "currency_symbol": "$",
+        "timezones": "[\"America/New_York\", \"America/Chicago\", \"America/Denver\", \"America/Los_Angeles\", \"America/Anchorage\", \"America/Adak\", \"Pacific/Honolulu\"]",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "is_active": true
+    },
+    {
+        "name": "United Kingdom",
+        "iso2": "GB",
+        "iso3": "GBR",
+        "phone_code": "+44",
+        "currency": "British pound",
+        "currency_symbol": "£",
+        "timezones": "[\"Europe/London\"]",
+        "latitude": 55.3781,
+        "longitude": -3.436,
+        "is_active": true
+    },
+    {
+        "name": "Canada",
+        "iso2": "CA",
+        "iso3": "CAN",
+        "phone_code": "+1",
+        "currency": "Canadian dollar",
+        "currency_symbol": "$",
+        "timezones": "[\"America/Toronto\", \"America/Vancouver\", \"America/Edmonton\", \"America/Winnipeg\", \"America/Halifax\", \"America/St_Johns\"]",
+        "latitude": 56.1304,
+        "longitude": -106.3468,
+        "is_active": true
+    }
+]

@@ -1,15 +1,24 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\ProfileController;
-use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\EducationController;
 use App\Http\Controllers\Api\V1\LanguageController;
+use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\SkillController;
+use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\Api\V1\CountryController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+// Countries
+Route::prefix('countries')->group(function () {
+    Route::get('/', [CountryController::class, 'index']);
+    Route::get('/currencies', [CountryController::class, 'currencies']);
+    Route::get('/{country}', [CountryController::class, 'show']);
+    Route::get('/{country}/timezones', [CountryController::class, 'timezones']);
+});
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -19,6 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/me/change_email', [UserController::class, 'updateEmail']);
     Route::patch('/me/change_password', [UserController::class, 'updatePassword']);
     Route::delete('/me/delete', [UserController::class, 'destroy']);
+
     // Profile
     Route::get('/me/profile/', [ProfileController::class, 'show']);
     Route::put('/me/profile/update', [ProfileController::class, 'update']);

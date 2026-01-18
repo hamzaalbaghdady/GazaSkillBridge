@@ -33,8 +33,8 @@ class StoreUserRequest extends FormRequest
             'phone' => 'required|string|unique:users',
             'password' => 'required|string|max:255',
             'role' => ['required', Rule::in($roles)],
-            'country' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
+            'country_id' => 'required|exists:countries,id',
+            'city' => 'nullable|string|max:255',
         ];
     }
 }

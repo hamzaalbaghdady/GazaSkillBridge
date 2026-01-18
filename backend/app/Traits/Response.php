@@ -43,5 +43,12 @@ trait Response
             'message' => $message,
         ], $status);
     }
+    protected function success($message = "", $status = 200)
+    {
+        return response()->json([
+            'status' => 'Success',
+            'message' => $message,
+        ], $status);
+    }
 
 }

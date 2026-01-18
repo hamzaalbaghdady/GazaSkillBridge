@@ -19,7 +19,7 @@ return new class () extends Migration {
             $table->enum('gender', ['male','female']);
 
             // May have a relationship to countries & cities tables
-            $table->string('country')->nullable();
+            $table->foreignId('country_id')->constrained('countries')->cascadeOnDelete();
             $table->string('city')->nullable();
 
             $table->string('email')->unique();

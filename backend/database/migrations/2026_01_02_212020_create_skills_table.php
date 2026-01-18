@@ -12,7 +12,14 @@ return new class () extends Migration {
     {
         Schema::create('skills', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->index();
+            $table->text('description')->nullable();
+            $table->string('slug')->unique();
+            $table->string('category')->nullable();
+            $table->string('type')->default('technical'); // technical, soft, tool
+            $table->unsignedInteger('popularity')->default(0);
+            $table->unsignedBigInteger('parent_id')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

@@ -27,8 +27,8 @@ class UpdateUserRequest extends FormRequest
             'date_of_birth' => 'sometimes|required|date',
             'gender' => 'sometimes|required|in:male,female',
             'phone' => 'sometimes|required|string|unique:users',
-            'country' => 'sometimes|required|string|max:255',
-            'city' => 'sometimes|required|string|max:255',
+            'country' => 'sometimes|required|exists:countries,id',
+            'city' => 'sometimes|nullable|string|max:255',
         ];
     }
 }

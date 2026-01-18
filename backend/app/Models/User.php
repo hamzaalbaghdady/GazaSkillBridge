@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\Role;
 use App\Enums\UserStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -39,7 +40,7 @@ class User extends Authenticatable
         'status',
         'password',
         'role',
-        'country',
+        'country_id',
         'city',
     ];
 
@@ -80,4 +81,8 @@ class User extends Authenticatable
         return $this->morphTo();
     }
 
+    public function country(): BelongsTo
+    {
+        return $this->belongsTo(Country::class);
+    }
 }
