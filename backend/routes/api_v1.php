@@ -3,8 +3,9 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\UserController;
-use App\Http\Controllers\LanguageController;
-use App\Http\Controllers\SkillController;
+use App\Http\Controllers\Api\V1\EducationController;
+use App\Http\Controllers\Api\V1\LanguageController;
+use App\Http\Controllers\Api\V1\SkillController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -33,6 +34,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/languages/attach', [LanguageController::class, 'attach']);
     Route::delete('/languages/{id}/detach', [LanguageController::class, 'detach']);
     Route::patch('/languages/{id}/proficiency/update', [LanguageController::class, 'updateProficiency']);
+
+    // Education
+    Route::apiResource('/educations', EducationController::class);
+    Route::post('/educations/{education}', [EducationController::class,'update']); // for files upload
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });

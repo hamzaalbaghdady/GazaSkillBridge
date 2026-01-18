@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Education;
+use App\Models\Language;
 use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class JobSeekerProfile extends Model
@@ -49,5 +52,12 @@ class JobSeekerProfile extends Model
             'language_id'
         )->withPivot('proficiency')
         ->withTimestamps();
+    }
+
+    // Education
+
+    public function educations(): HasMany
+    {
+        return $this->hasMany(Education::class);
     }
 }

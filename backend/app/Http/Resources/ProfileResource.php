@@ -26,6 +26,7 @@ class ProfileResource extends JsonResource
                 'bio' => $this->bio,
                 'skills' => $this->skills,
                 'languages' => $this->languages,
+                'educations' => $this->educations,
             ];
         }
 
