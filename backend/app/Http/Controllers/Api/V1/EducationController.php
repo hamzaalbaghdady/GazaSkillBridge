@@ -16,6 +16,11 @@ use Illuminate\Support\Facades\Storage;
 class EducationController extends Controller
 {
     use Response;
+
+    public function __construct()
+    {
+        $this->authorizeResource(Education::class, 'education');
+    }
     public function store(StoreEducationRequest $request, EducationService $service)
     {
         $education = $service->create($request->validated(), $request);

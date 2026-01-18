@@ -22,7 +22,7 @@
 2. Employer profile -cfp X
 3. Skill -mmcp X: seeder doesn't work, we need another API
 4. Language -mmcp X: all is good expat for seeder
-5. Education -mmcpf
+5. Education -mmcpf X
 6. Experience -mmcpf
 7. certification -mmcpf
 8. recommendations -mmcpf

@@ -27,6 +27,6 @@ class Education extends Pivot
 
     public function profile(): BelongsTo
     {
-        return $this->belongsTo(JobSeekerProfile::class);
+        return $this->belongsTo(JobSeekerProfile::class, 'job_seeker_profile_id');
     }
 }
